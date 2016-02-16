@@ -15,7 +15,8 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#include <active-standby.h>
+#include <netdb.h>
+#include<ifaddrs.h>
 
 #define PERIOD 100000000L
 
@@ -38,7 +39,7 @@ struct pals_conf_task tasks[] = {
 	{.name = TASKRIGHT, .prio = 4, .ip_addr = "127.0.0.1", .port = 4324, .rate = 1, .offset = 0},
 };
 
-#define NTASKS (sizeof(tasks)/sizeof(struct pals_conf_Task))
+#define NTASKS (sizeof(tasks)/sizeof(struct pals_conf_task))
 
 struct pals_conf_con cons[] = {
 	{.name = CON1, .len = 100, .mode = PALS_NEXT_ROUND, .sender = TASKSERVER, .n_peers = 0},
@@ -50,13 +51,13 @@ struct pals_conf_con cons[] = {
 #define NCONS (sizeof(cons)/sizeof(struct pals_conf_con))
 
 struct pals_conf pals_conf = {
-	.name = "Drive car",
+	.name = "multirate-comtest with active-standby",
 	.period = PERIOD,
 	.mcast_addr = "226.1.1.1",
 	.mcast_port = 4511,
-	.n_tasks = NTASKS,
+	.n_tasks = 4,
 	.tasks = tasks,
-	.n_cons = NCONS,
+	.n_cons = 4,
 	.cons = cons
 };
 #pragma pack(1)
@@ -66,4 +67,8 @@ typedef struct cntInfo{
 	int rot;
 }cntInfo; // 컨트롤정보를 가지는 구조체
 
+int makeSocketNonBlocking(int sock){
+	int curFlags = fcntl(sock, F_GETFL, 0);
+	return fcntl(sock, F_SETFL, curFlags | O_NONBLOCK) >= 0;
+}
 #endif //CONTROLINFO_H_
