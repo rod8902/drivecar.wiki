@@ -6,12 +6,9 @@ struct sockaddr_in clientaddr, serveraddr;
 int server_sockfd=-1, client_sockfd=-1, sockfd=-1;
 int state, client_len, yes;
 int check = 1;
-int flag;
 cntInfo cn;
 int task_server(pals_task_t *task, int phase, void *args){
-	cn.acc = 0;
-	cn.brk = 0;
-	cn.rot = 0;
+	makeSocketNonBlocking(client_sockfd);
 	char buf[100] = {0}, sbuf[13] = {0};
 	int ret, i, s, len;
 	const pals_time_t *base_time, *start_time;
@@ -72,9 +69,6 @@ int task_server(pals_task_t *task, int phase, void *args){
 		client_len = sizeof(clientaddr);
 		client_sockfd = accept(server_sockfd, (struct sockaddr*)&clientaddr, &client_len);
 		check = 0;
-		flag = fcntl(client_sockfd, F_GETFL, 0);
-		fcntl(client_sockfd, F_SETFL, flag|O_NONBLOCK);
-
 	}
 	else{
 		if(read(client_sockfd, sbuf, sizeof(sbuf)) > 0){
