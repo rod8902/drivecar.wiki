@@ -1,3 +1,6 @@
+## how to format usb drive on ubuntu 
+https://itsfoss.com/how-to-format-a-sd-card-or-usb-drive-in-ubuntu-12-10/
+
 http://dave.cheney.net/2013/09/22/two-point-five-ways-to-access-the-serial-console-on-your-beaglebone-black
 
 http://www.armhf.com/boards/beaglebone-black/bbb-sd-install/
