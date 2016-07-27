@@ -18,8 +18,8 @@ deb-src http://ftp.kr.debian.org/debian/ jessie main contrib non-free
 
 /etc/network/interfaces :
 
-auto wlan0
-iface wlan0 inet static
+auto wlan0<br/>
+iface wlan0 inet static<br/>
         address ip<br/>
         netmask 255.255.255.0<br/>
         network 10.0.1.0<br/>
