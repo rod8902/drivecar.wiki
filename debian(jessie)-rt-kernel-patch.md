@@ -20,10 +20,10 @@ deb-src http://ftp.kr.debian.org/debian/ jessie main contrib non-free
 
 auto wlan0
 iface wlan0 inet static
-        address ip
-        netmask 255.255.255.0
-        network 10.0.1.0
-        broadcast 10.0.1.255
-        gateway 10.0.1.1
-        wpa-ssid 와이파이아이디
-        wpa-psk 와이파이비밀번호
+        address ip<br/>
+        netmask 255.255.255.0<br/>
+        network 10.0.1.0<br/>
+        broadcast 10.0.1.255<br/>
+        gateway 10.0.1.1<br/>
+        wpa-ssid 와이파이아이디<br/>
+        wpa-psk 와이파이비밀번호<br/>
