@@ -13,7 +13,7 @@ nameserver 8.8.8.8
 
 /etc/apt/sources.list :
 
-deb http://ftp.kr.debian.org/debian/ jessie main contrib non-free
+deb http://ftp.kr.debian.org/debian/ jessie main contrib non-free <br/>
 deb-src http://ftp.kr.debian.org/debian/ jessie main contrib non-free
 
 /etc/network/interfaces :
